@@ -132,15 +132,59 @@ Main findings:
 - **The phone change matters:** semester days after May 2025 average ≈2,000 fewer steps than
   before. Each job will therefore also be compared with semester days recorded by the same phone.
 
+## Stage 3: Hypothesis testing
+
+Full notebook: [`notebooks/02_hypothesis_tests.ipynb`](notebooks/02_hypothesis_tests.ipynb)
+
+Significance level α = 0.05, two-sided tests. Because daily steps are right-skewed, every t-test on
+steps is checked with a rank-based test. Since the phone change shifts the baseline (H1), each job is
+compared with **semester days recorded by the same phone** (market job → old phone; mentoring and
+restaurant job → new phone).
+
+| # | Question | Test | Result | Decision |
+|---|---|---|---|---|
+| H1 | Did the phone change shift semester steps? | Welch t, Mann–Whitney U | −2,037 steps/day (95% CI −2,549 to −1,525), t(595) = −7.82, p < 0.001 | Reject H0 |
+| H2 | Market job vs semester (old phone) | Welch t + MWU, Bonferroni ×3 | +11,653 (CI 9,294 to 14,011), +115%, d = 1.86, p_adj < 0.001 | Reject H0 |
+| H2 | Mentoring vs semester (new phone) | Welch t + MWU, Bonferroni ×3 | +3,315 (CI 2,187 to 4,444), +41%, d = 1.07, p_adj < 0.001 | Reject H0 |
+| H2 | Restaurant job vs semester (new phone) | Welch t + MWU, Bonferroni ×3 | +4,336 (CI 3,613 to 5,058), +53%, d = 1.48, p_adj < 0.001 | Reject H0 |
+| H3 | Do the three jobs differ? | One-way ANOVA, Kruskal–Wallis | F(2, 178) = 68.2, η² = 0.43, p < 0.001 (also on phone-adjusted steps) | Reject H0 |
+| H3 | Which pairs differ? | Pairwise Welch, Bonferroni ×3 | Market > mentor and market > restaurant (p_adj < 0.001); restaurant vs mentor p_adj = 0.31 | Market job differs |
+| H4 | Restaurant vs mentoring | Permutation test (10,000 shuffles) | +1,020 steps/day, p = 0.09 | Fail to reject H0 |
+| H5 | Weekend effect during school | Welch t | −907 (CI −1,396 to −418), p < 0.001 | Reject H0 |
+| H5 | Weekend effect during work | Welch t | −222 (CI −2,393 to 1,949), p = 0.84 | Fail to reject H0 |
+| H6 | Are 10k+ days independent of the period? | Chi-square test of independence | χ²(2) = 86.4, p < 0.001; 27% of semester days vs 72% mentoring, 80% restaurant | Reject H0 |
+| H7 | Restaurant "dinner rush dip" (18:00 vs 22:00, same day) | Paired t, Wilcoxon signed-rank | 22:00 hour +1,146 steps (CI 913 to 1,380), t(92) = 9.74, p < 0.001 | Reject H0 |
+| H8 | Night steps (00–05) during mentoring | Mann–Whitney U | median 1,676 vs 124 on semester nights, p < 0.001 | Reject H0 |
+
+![Jobs vs semester](figures/08_jobs_vs_semester_ci.png)
+
+**What this means**
+
+- **Every job made me walk more than school, but by very different amounts.** The market job more
+  than doubled a semester day; the restaurant job and mentoring added about 40–50%.
+- **Restaurant and mentoring cannot be separated by total steps** (H4). Their difference is in
+  *when* I walked, not *how much*: the restaurant job peaks at closing time and drops during the dinner
+  rush (H7), mentoring moves activity past midnight (H8).
+- **Work removes the weekend.** Weekends are quieter only during school (H5).
+- **The device matters.** Without the same-phone baseline, the job effects for 2025–26 would have
+  been mixed with a ≈2,000-step device/lifestyle shift (H1).
+
+![Permutation test](figures/09_permutation_restaurant_vs_mentor.png)
+
+![Active days](figures/10_active_days_chi2.png)
+
+**Limitations.** Days are not fully independent (lag-1 autocorrelation ≈ 0.33), so p-values are
+approximate; the strong results are far from the 0.05 boundary, but H4 should be read with this in
+mind. The periods were not randomly assigned, so the results describe associations in my own life,
+not causal effects of a job.
+
 ## Planned analysis
 
 1. ✅ **Exploratory data analysis** (done, see above): distributions, time series, hourly activity profiles per period,
    weekday vs weekend patterns.
-2. **Hypothesis testing**, for example:
-   - Do I take more steps on work days than on semester days? (Welch t-test / Mann–Whitney U)
-   - Do the three jobs and semester days differ from each other? (ANOVA with
-     Bonferroni-corrected pairwise comparisons)
-   - Is being "highly active" independent of the period? (chi-square test of independence)
+2. ✅ **Hypothesis testing** (done, see above): device check, jobs vs same-phone semester baseline,
+   ANOVA with Bonferroni pairwise tests, permutation test, weekend effect, chi-square test of
+   independence, paired test on hourly data.
 3. **Enrichment** with public data (weather, academic calendar) to control for other explanations.
 4. **Machine learning:** predict which period a day belongs to from its activity pattern.
 
@@ -154,7 +198,8 @@ Main findings:
 │   ├── daily_activity.csv   # one row per day, with period labels
 │   └── hourly_steps.csv     # steps per hour (local time)
 ├── notebooks/
-│   └── 01_eda.ipynb         # stage 2: exploratory data analysis
+│   ├── 01_eda.ipynb              # stage 2: exploratory data analysis
+│   └── 02_hypothesis_tests.ipynb # stage 3: hypothesis testing
 ├── figures/                 # plots used in this README
 └── src/
     ├── build_daily.py       # Apple Health export.xml -> daily table (time-zone corrected)

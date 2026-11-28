@@ -1,26 +1,21 @@
 # Use of Generative AI
 
-I used Claude (Anthropic) as a coding and writing assistant in this project.
+I used Claude (Anthropic) to support the coding, analysis, and documentation of this project.
 
-**AI contributions**
-- Suggested Apple Health data as one of several possible topics.
-- Wrote the data-processing scripts in `src/` and the EDA notebook (`notebooks/01_eda.ipynb`).
-- Looked up the official academic and exam calendars used for the period labels.
-- Drafted the README text and figures.
+## AI Contributions
 
-**My contributions**
-- **Data and research question:** Provided four and a half years of my own Apple Health records
-  and chose to frame the project around how three very different jobs reshape my daily routine.
-- **Domain knowledge:** Defined every life period from my own history (supermarket job, exam
-  preparation year, summer school mentoring, line cook job in the USA, post-job travel), which
-  is the backbone of the whole analysis.
-- **Catching a critical data error:** Questioned the surprising result that I walked far more
-  at night in the USA, and traced it to Apple Health exporting all timestamps in Istanbul time.
-  Without this, the main conclusion about my US work schedule would have been reversed.
-- **Improving the study design:** Recognised that treating every non-work day as "school" mixed
-  very different situations (classes, exams, holidays), which led to splitting them using the
-  official academic calendars.
-- **Critical review:** Checked the results and interpretations against what I actually
-  experienced in each period.
+- Suggested Apple Health data as a possible project topic.
+- Wrote the data-processing scripts and the EDA and hypothesis-testing notebooks, using statistical methods covered in DSA 210.
+- Helped find official academic and exam calendars.
+- Prepared initial drafts of the README and figures.
 
-This file is updated at each stage.
+## My Contributions
+
+- Provided four and a half years of my personal Apple Health data and decided on the research question.
+- Defined all life periods based on my own work, school, and travel experiences.
+- Identified the timezone issue in the Apple Health data, which significantly affected the results for my time in the USA.
+- Improved the study design by separating school days, exam periods, and holidays.
+- Explained the hourly patterns from my own experience (the dinner-rush dip at the restaurant and the midnight bed checks as a mentor), which were then tested in Stage 3 (H7, H8).
+- Reviewed the results and interpretations based on my personal experiences.
+
+This file is updated throughout the project.
