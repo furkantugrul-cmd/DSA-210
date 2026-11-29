@@ -5,7 +5,8 @@ I used Claude (Anthropic) to support the coding, analysis, and documentation of 
 ## AI Contributions
 
 - Suggested Apple Health data as a possible project topic.
-- Wrote the data-processing scripts and the EDA and hypothesis-testing notebooks, using statistical methods covered in DSA 210.
+- Wrote the data-processing scripts and the EDA, hypothesis-testing and machine-learning notebooks, using methods covered in DSA 210.
+- Suggested testing the models on a held-out year (an unseen job) instead of only random cross-validation.
 - Helped find official academic and exam calendars.
 - Prepared initial drafts of the README and figures.
 

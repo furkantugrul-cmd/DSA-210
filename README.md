@@ -178,6 +178,49 @@ approximate; the strong results are far from the 0.05 boundary, but H4 should be
 mind. The periods were not randomly assigned, so the results describe associations in my own life,
 not causal effects of a job.
 
+## Stage 4: Machine learning
+
+Full notebook: [`notebooks/03_machine_learning.ipynb`](notebooks/03_machine_learning.ipynb)
+
+Can a model tell what kind of day it was from my step data alone? Each day is described by two
+families of features: **volume** (how much I walked: log of daily steps) and **shape** (when I
+walked: share of the day's steps in six time blocks, active hours, first/last active hour). Date,
+month, year and country are left out on purpose, since they would give the answer away.
+Models: dummy baseline, logistic regression and random forest (scikit-learn, no tuning).
+
+| # | Task | Validation | Result |
+|---|---|---|---|
+| M1 | Work day or not? | Leave-one-year-out: each job is in a different year, so the test year always contains a job the model has never seen | Best: logistic regression on steps only, AUC 0.74, recall 0.69, precision 0.20. Adding shape features drops AUC to 0.54. |
+| M2 | Which of the three jobs? (work days only) | Blocked 5-fold: each job cut into 5 consecutive chunks of weeks | Steps only: accuracy 0.66, 0 of 40 mentoring days recognised. All features: accuracy 0.86, macro F1 0.85 (dummy: 0.51 / 0.23). |
+
+**Random cross-validation would have been misleading.** With the usual shuffled 5-fold CV, the random
+forest on all features reaches AUC 0.88. Its test days have their neighbours (same job, same week) in
+the training data, so it only has to recognise *that* job. When the job is really unseen, the same
+model drops to 0.56, close to chance.
+
+![Random vs leave-one-year-out CV](figures/11_ml_random_vs_year_cv.png)
+
+![Which job](figures/13_ml_which_job_confusion.png)
+
+**What this means**
+
+- **"Work" has one shared signal: volume.** A model trained on two jobs recognises the third one only
+  from how much I walked, and even then it also flags many active school and holiday days as work
+  (31% of semester days).
+- **The shape of a work day is job-specific.** Rhythm features learned from two jobs do not transfer to
+  the third, but once the model has seen all three jobs, rhythm is what tells them apart. Restaurant vs
+  mentoring: balanced accuracy 0.51 with steps only (chance, the same pair H4 could not separate)
+  and 0.90 with shape features.
+- **What the model uses:** walking between 00:00 and 06:00 for mentoring (the bed check, H8);
+  flights climbed for the restaurant job (median ≈ 29 per day, the highest of all three jobs);
+  total steps and few flights for the market job.
+
+![Job coefficients](figures/14_ml_job_coefficients.png)
+
+**Limitations.** Only three jobs exist, so M1 rests on three unseen-job tests. Replacing steps with
+phone-relative steps (to handle the phone change, H1) gives the same conclusion (AUC 0.76 vs 0.54).
+No hyperparameters were tuned, to avoid fitting the small test folds.
+
 ## Planned analysis
 
 1. ✅ **Exploratory data analysis** (done, see above): distributions, time series, hourly activity profiles per period,
@@ -185,8 +228,9 @@ not causal effects of a job.
 2. ✅ **Hypothesis testing** (done, see above): device check, jobs vs same-phone semester baseline,
    ANOVA with Bonferroni pairwise tests, permutation test, weekend effect, chi-square test of
    independence, paired test on hourly data.
-3. **Enrichment** with public data (weather, academic calendar) to control for other explanations.
-4. **Machine learning:** predict which period a day belongs to from its activity pattern.
+3. ✅ **Machine learning** (done, see above): work vs non-work classifier tested on unseen jobs,
+   and a classifier that tells the three jobs apart.
+4. **Enrichment** with public data (weather) to control for other explanations.
 
 ## Repository structure
 
@@ -199,7 +243,8 @@ not causal effects of a job.
 │   └── hourly_steps.csv     # steps per hour (local time)
 ├── notebooks/
 │   ├── 01_eda.ipynb              # stage 2: exploratory data analysis
-│   └── 02_hypothesis_tests.ipynb # stage 3: hypothesis testing
+│   ├── 02_hypothesis_tests.ipynb # stage 3: hypothesis testing
+│   └── 03_machine_learning.ipynb # stage 4: machine learning
 ├── figures/                 # plots used in this README
 └── src/
     ├── build_daily.py       # Apple Health export.xml -> daily table (time-zone corrected)
