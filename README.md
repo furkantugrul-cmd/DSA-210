@@ -212,7 +212,8 @@ model drops to 0.56, close to chance.
   mentoring: balanced accuracy 0.51 with steps only (chance, the same pair H4 could not separate)
   and 0.90 with shape features.
 - **What the model uses:** walking between 00:00 and 06:00 for mentoring (the bed check, H8);
-  flights climbed for the restaurant job (median ≈ 29 per day, the highest of all three jobs);
+  flights climbed for the restaurant job (median ≈ 29 per day, the highest of all three jobs; the
+  restaurant had two floors, so I was going up and down the stairs during every shift);
   total steps and few flights for the market job.
 
 ![Job coefficients](figures/14_ml_job_coefficients.png)

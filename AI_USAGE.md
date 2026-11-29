@@ -17,6 +17,7 @@ I used Claude (Anthropic) to support the coding, analysis, and documentation of 
 - Identified the timezone issue in the Apple Health data, which significantly affected the results for my time in the USA.
 - Improved the study design by separating school days, exam periods, and holidays.
 - Explained the hourly patterns from my own experience (the dinner-rush dip at the restaurant and the midnight bed checks as a mentor), which were then tested in Stage 3 (H7, H8).
+- Explained why restaurant days had the most flights climbed (the restaurant had two floors), the strongest feature for recognising restaurant days in Stage 4.
 - Reviewed the results and interpretations based on my personal experiences.
 
 This file is updated throughout the project.
