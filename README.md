@@ -222,6 +222,73 @@ model drops to 0.56, close to chance.
 phone-relative steps (to handle the phone change, H1) gives the same conclusion (AUC 0.76 vs 0.54).
 No hyperparameters were tuned, to avoid fitting the small test folds.
 
+## Stage 5: Enrichment with weather data
+
+Full notebook: [`notebooks/04_weather_enrichment.ipynb`](notebooks/04_weather_enrichment.ipynb)
+
+**Why weather?** All three jobs were in summer, while most semester days are in autumn, winter and
+spring. So every "job vs semester" result above is also a "summer vs not summer" result. This stage
+adds public weather data to every day and checks whether the job effects survive it.
+
+**Data.** Daily mean temperature and precipitation from the
+[Open-Meteo historical weather API](https://open-meteo.com/en/docs/historical-weather-api)
+(ERA5 reanalysis, free, no key), plus daylight hours computed from the date and latitude.
+Each day is matched to where I actually was: home in Avcılar, Istanbul (2022, the exam-prep year,
+and breaks; the exam-prep library in Beylikdüzü is in the same weather grid cell), Sabancı campus
+in Tuzla (semesters and the whole summer of 2025), or Corolla, NC (restaurant job). Travel days are
+excluded. A day is *rainy* if precipitation is at least 1 mm.
+
+![Temperature by period](figures/15_temperature_by_period.png)
+
+| # | Question | Test | Result | Decision |
+|---|---|---|---|---|
+| W1 | Is temperature related to steps on days without a job? | Spearman, Bonferroni ×6 | Old phone: ρ = 0.00 (p_adj = 1). New phone: ρ = 0.16 (p_adj = 0.007); rain and daylight not significant | Weak link, new phone only |
+| W1 | Rainy vs dry semester days | Welch t + MWU on relative steps | −4.3% (CI −10.1% to +1.6%), p = 0.16 | Fail to reject H0 |
+| W2 | Market job vs warm days without a job (old phone, 21–28 °C) | Welch t + MWU, Bonferroni ×3 | +12,166 steps (CI 9,760 to 14,572), +126%, p_adj < 0.001 | Reject H0 |
+| W2 | Restaurant job vs warm days without a job (new phone, 22–30 °C) | Welch t + MWU, Bonferroni ×3 | +2,509 (CI 928 to 4,089), +25%, p_adj = 0.007 | Reject H0 |
+| W2 | Mentoring vs warm days without a job (new phone, 22–30 °C) | Welch t + MWU, Bonferroni ×3 | +1,488 (CI −299 to 3,276), +15%, p_adj = 0.30 | Fail to reject H0 |
+| W3 | Job effects with and without weather controls | Multiple linear regression on log steps, HAC standard errors | Market +130% → +135%, mentor +44% → +50%, restaurant +60% → +70%; all p < 0.001 | Effects do not shrink |
+| W4 | Rainy vs dry restaurant days (Corolla) | Welch t + MWU, Spearman | +206 steps (CI −1,085 to 1,496), p = 0.75; temperature ρ = 0.03 | Fail to reject H0 |
+| W5 | Are the Stage 4 false alarms warm days? | Chi-square test of independence | 38% of warm vs 31% of cold days without a job flagged as work; χ²(1) = 6.56, p = 0.010 | Reject H0 |
+| W5 | Stage 4 model with weather-adjusted steps | Leave-one-year-out logistic regression | AUC 0.74 → 0.78; false alarms 32% → 30% | Small improvement |
+
+![Steps vs temperature](figures/16_steps_vs_temperature.png)
+
+![Job effects with and without weather](figures/17_job_effects_weather_adjusted.png)
+
+**What this means**
+
+- **The jobs are not just "summer".** Holding temperature, rain, daylight, weekday and phone fixed,
+  every job effect stays the same size or gets slightly *larger* (W3). Weather explains very little of
+  my daily steps on its own (R² rises from 0.101 to 0.106).
+- **Weather matters a little, and only recently.** With the old phone, temperature had no link to my
+  steps. With the new phone (my 2025–26 campus life) warmer days were somewhat more active (W1).
+  Rain did not significantly change a semester day.
+- **The market job survives every check.** Even against hot summer days without a job, it more than
+  doubled my steps (W2).
+- **The restaurant job survives too, but the gap is smaller.** Against equally warm days without a
+  job, the restaurant job adds about 25% instead of the 53% measured against semester days in
+  Stage 3. Rain in Corolla did not change my shifts (W4): the kitchen was busy whatever the weather.
+- **Mentoring is the one that weakens.** Its warm-day baseline is mostly the rest of summer 2025,
+  which I also spent on the Sabancı campus. Against those days, mentoring is only 15% higher and
+  not significant (W2). So part of what looked like a "mentoring effect" was a "summer on
+  campus" effect. The regression (W3) still finds a clear mentoring effect, because it compares
+  against all days without a job and not only that summer. The two results answer different
+  questions, and the honest conclusion is that the mentoring effect is the least robust of the three.
+- **Part of the Stage 4 model's mistakes come from warm weather.** Warm days without a job were
+  flagged as work more often (W5). Removing the weather part of the step count gives a slightly better
+  model on unseen jobs (AUC 0.78 vs 0.74). Weather was **not** given to the model directly: like
+  the month, it would reveal the season (a weather-only model reaches AUC 0.93) without saying anything
+  about my activity.
+
+![Weather-adjusted model](figures/18_ml_weather_adjusted.png)
+
+**Limitations.** Weather is measured at the location, not where I was standing (a hot kitchen, indoor
+corridors on campus). The location of a few breaks (winter and spring breaks) is assumed to be
+home in Avcılar; since Avcılar and Tuzla are both in Istanbul, this changes the weather values very
+little. Summer holidays are a different routine from both school and work, so W2 cannot remove every
+seasonal difference.
+
 ## Planned analysis
 
 1. ✅ **Exploratory data analysis** (done, see above): distributions, time series, hourly activity profiles per period,
@@ -231,7 +298,8 @@ No hyperparameters were tuned, to avoid fitting the small test folds.
    independence, paired test on hourly data.
 3. ✅ **Machine learning** (done, see above): work vs non-work classifier tested on unseen jobs,
    and a classifier that tells the three jobs apart.
-4. **Enrichment** with public data (weather) to control for other explanations.
+4. ✅ **Enrichment** (done, see above): daily weather from Open-Meteo, weather-matched baselines,
+   regression with weather controls, and a weather-adjusted version of the work-day model.
 
 ## Repository structure
 
@@ -241,15 +309,19 @@ No hyperparameters were tuned, to avoid fitting the small test folds.
 ├── requirements.txt
 ├── data/
 │   ├── daily_activity.csv   # one row per day, with period labels
-│   └── hourly_steps.csv     # steps per hour (local time)
+│   ├── hourly_steps.csv     # steps per hour (local time)
+│   ├── weather_daily.csv    # Open-Meteo temperature and precipitation per location
+│   └── daily_with_weather.csv  # daily table + location + weather (input of stage 5)
 ├── notebooks/
 │   ├── 01_eda.ipynb              # stage 2: exploratory data analysis
 │   ├── 02_hypothesis_tests.ipynb # stage 3: hypothesis testing
-│   └── 03_machine_learning.ipynb # stage 4: machine learning
+│   ├── 03_machine_learning.ipynb # stage 4: machine learning
+│   └── 04_weather_enrichment.ipynb # stage 5: enrichment with weather data
 ├── figures/                 # plots used in this README
 └── src/
     ├── build_daily.py       # Apple Health export.xml -> daily table (time-zone corrected)
-    └── label_periods.py     # adds period labels (academic calendar, jobs, travel) and calendar features
+    ├── label_periods.py     # adds period labels (academic calendar, jobs, travel) and calendar features
+    └── add_weather.py       # adds location and Open-Meteo weather to every day
 ```
 
 ## Reproducing
@@ -258,4 +330,5 @@ No hyperparameters were tuned, to avoid fitting the small test folds.
 pip install -r requirements.txt
 python src/build_daily.py path/to/export.xml data/daily_raw.csv
 python src/label_periods.py data/daily_raw.csv data/daily_activity.csv
+python src/add_weather.py data/daily_activity.csv data/daily_with_weather.csv
 ```
