@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Three Jobs, One Phone</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  :root { --ink:#1d2433; --muted:#5b6577; --line:#e3e6ec; --accent:#d9480f; --accent2:#1864ab; --soft:#fff4ec; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Inter", "DejaVu Sans", sans-serif; color: var(--ink); }
+  .slide { width:1280px; height:720px; padding:56px 72px 48px; position:relative; overflow:hidden;
+           page-break-after: always; display:flex; flex-direction:column; background:#fff; }
+  .slide:last-child { page-break-after: auto; }
+  .kicker { font-size:15px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); margin-bottom:10px; }
+  h1 { font-size:40px; line-height:1.15; font-weight:700; letter-spacing:-.01em; margin-bottom:22px; }
+  h2 { font-size:34px; line-height:1.2; font-weight:700; letter-spacing:-.01em; margin-bottom:18px; }
+  p, li { font-size:21px; line-height:1.45; color:var(--ink); }
+  .muted { color:var(--muted); }
+  ul { padding-left:24px; } li { margin-bottom:10px; }
+  .row { display:flex; gap:40px; flex:1; min-height:0; }
+  .col { flex:1; min-width:0; display:flex; flex-direction:column; }
+  .fig { flex:1; min-height:0; display:flex; align-items:center; justify-content:center; }
+  .fig img { max-width:100%; max-height:100%; object-fit:contain; }
+  .fig.full { flex:none; height:420px; }
+  .fig.side { flex:none; height:480px; }
+  .slide.center .row { align-items:center; }
+  .note { font-size:17px; color:var(--muted); margin-top:10px; }
+  .footer { position:absolute; left:72px; right:72px; bottom:20px; font-size:13px; color:#9aa2b1; display:flex; justify-content:space-between; }
+  .stats { display:flex; gap:22px; margin:10px 0 22px; }
+  .stat { flex:1; border:1px solid var(--line); border-radius:12px; padding:18px 20px; }
+  .stat .n { font-size:40px; font-weight:700; color:var(--accent); line-height:1.1; }
+  .stat .l { font-size:17px; color:var(--muted); margin-top:4px; }
+  .callout { background:var(--soft); border-left:5px solid var(--accent); padding:16px 20px; border-radius:6px; font-size:20px; line-height:1.45; }
+  table { border-collapse:collapse; width:100%; font-size:19px; }
+  th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-weight:600; font-size:16px; text-transform:uppercase; letter-spacing:.06em; }
+  td.num { font-variant-numeric: tabular-nums; }
+  .yes { color:#2b8a3e; font-weight:600; } .no { color:#c92a2a; font-weight:600; }
+  /* title slide */
+  .title { background:#1d2433; color:#fff; justify-content:center; }
+  .title h1 { font-size:58px; color:#fff; margin-bottom:18px; }
+  .title p { color:#c9d0dc; font-size:24px; }
+  .title .kicker { color:#ff8a4c; }
+  .jobs { display:flex; gap:18px; margin-top:44px; }
+  .job { border:1px solid #3a4459; border-radius:12px; padding:16px 20px; flex:1; }
+  .job b { display:block; font-size:22px; color:#fff; margin-bottom:4px; }
+  .job span { font-size:17px; color:#aab3c3; }
+  .big { font-size:26px; line-height:1.45; }
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section class="slide title">
+  <div class="kicker">DSA 210 Term Project · Sabancı University · Fall 2026</div>
+  <h1>Three Jobs, One Phone</h1>
+  <p>What 1,714 days of my iPhone step data say about how work changes my days</p>
+  <div class="jobs">
+    <div class="job"><b>Supermarket</b><span>Turkey · summer 2022 · 48 days</span></div>
+    <div class="job"><b>Summer-school mentor</b><span>Sabancı campus · summer 2025 · 40 days</span></div>
+    <div class="job"><b>Line cook</b><span>Corolla, NC, USA · summer 2026 · 93 days</span></div>
+  </div>
+  <p style="margin-top:40px;font-size:18px;color:#8f99ab">Furkan Tuğrul · github.com/furkantugrul-cmd/DSA-210</p>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <div class="kicker">The question</div>
+  <h2>Does a physical job change my day, and do different jobs change it the same way?</h2>
+  <div class="stats">
+    <div class="stat"><div class="n">1,714</div><div class="l">consecutive days, Mar 2022 – Nov 2026, no gaps</div></div>
+    <div class="stat"><div class="n">10</div><div class="l">life periods from official academic and exam calendars</div></div>
+    <div class="stat"><div class="n">24×</div><div class="l">hourly step counts per day, not just daily totals</div></div>
+  </div>
+  <div class="fig" style="height:330px;flex:none"><img src="../figures/03_timeline.png"></div>
+  <div class="footer"><span>Data: my own Apple Health export (only aggregated tables are published)</span><span>2</span></div>
+</section>
+
+<!-- 3 -->
+<section class="slide center">
+  <div class="kicker">Data cleaning</div>
+  <h2>Two traps that would have flipped the results</h2>
+  <div class="row">
+    <div class="col">
+      <p style="font-weight:700;font-size:23px;margin-bottom:10px;margin-top:40px">1 · Time zones</p>
+      <p>Apple Health exported every timestamp in Istanbul time, so my USA records were shifted by 7 hours.</p>
+      <div class="callout" style="margin-top:16px">Before the fix, I seemed to walk <b>5× more at night</b> at the restaurant job. After converting back to New York time, that "night walking" turned out to be my <b>evening shift</b>.</div>
+    </div>
+    <div class="col">
+      <p style="font-weight:700;font-size:23px;margin-bottom:10px;margin-top:40px">2 · The phone changed</p>
+      <p>New iPhone in May 2025. Semester days after the change average <b>2,037 fewer steps</b> (95% CI −2,549 to −1,525, p &lt; 0.001).</p>
+      <div class="callout" style="margin-top:16px">So every job is compared with <b>semester days recorded by the same phone</b>: market job → old phone, mentoring and restaurant → new phone.</div>
+    </div>
+  </div>
+  <div class="footer"><span>Also: Apple Watch steps excluded (no double counting), travel days kept separate</span><span>3</span></div>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <div class="kicker">Exploratory analysis</div>
+  <h2>Each job has its own daily rhythm</h2>
+  <div class="fig full"><img src="../figures/04_hourly_profiles.png"></div>
+  <div class="row" style="flex:0;gap:24px;margin-top:8px">
+    <p style="flex:1;font-size:18px"><b style="color:#d62728">Market:</b> high all day, 11:00–22:00.</p>
+    <p style="flex:1;font-size:18px"><b style="color:#ff7f0e">Restaurant:</b> dip at 18:00 (dinner rush at my station), peak at 22:00 (closing).</p>
+    <p style="flex:1;font-size:18px"><b style="color:#2ca02c">Mentor:</b> spike at 00:00, the nightly dorm bed check.</p>
+  </div>
+  <div class="footer"><span>Average steps per hour, local time</span><span>4</span></div>
+</section>
+
+<!-- 5 -->
+<section class="slide center">
+  <div class="kicker">Hypothesis testing · H2</div>
+  <h2>Every job beats school, but by very different amounts</h2>
+  <div class="row">
+    <div class="col" style="flex:2"><div class="fig side"><img src="../figures/08_jobs_vs_semester_ci.png"></div></div>
+    <div class="col" style="flex:1;justify-content:center">
+      <table>
+        <tr><th>Job</th><th>vs semester</th></tr>
+        <tr><td>Market</td><td class="num"><b>+115%</b> · d = 1.86</td></tr>
+        <tr><td>Restaurant</td><td class="num"><b>+53%</b> · d = 1.48</td></tr>
+        <tr><td>Mentor</td><td class="num"><b>+41%</b> · d = 1.07</td></tr>
+      </table>
+      <p class="note">Welch t-test + Mann–Whitney U, Bonferroni ×3, all p_adj &lt; 0.001. ANOVA across jobs: F(2,178) = 68.2, η² = 0.43.</p>
+    </div>
+  </div>
+  <div class="footer"><span>Baseline = semester class days from the same phone</span><span>5</span></div>
+</section>
+
+<!-- 6 -->
+<section class="slide center">
+  <div class="kicker">Hypothesis testing · H4, H7, H8</div>
+  <h2>Restaurant vs mentoring: same amount, different timing</h2>
+  <div class="row">
+    <div class="col" style="flex:1.7"><div class="fig side"><img src="../figures/09_permutation_restaurant_vs_mentor.png"></div></div>
+    <div class="col" style="flex:1;justify-content:center">
+      <ul>
+        <li><b>How much?</b> No significant difference: +1,020 steps/day, permutation test p = 0.09.</li>
+        <li><b>When?</b> Clearly different:
+          the 22:00 hour beats the 18:00 dinner rush by 1,146 steps (paired t, p &lt; 0.001);
+          mentoring nights (00–05) median 1,676 vs 124 on semester nights (p &lt; 0.001).</li>
+      </ul>
+      <div class="callout">Daily totals hide the story. The difference is in the shape of the day.</div>
+    </div>
+  </div>
+  <div class="footer"><span>Also: weekends are quieter only during school (−907 steps, p &lt; 0.001); at work, p = 0.84</span><span>6</span></div>
+</section>
+
+<!-- 7 -->
+<section class="slide center">
+  <div class="kicker">Machine learning · M1</div>
+  <h2>Can a model spot a work day for a job it has never seen?</h2>
+  <div class="row">
+    <div class="col" style="flex:2"><div class="fig side"><img src="../figures/11_ml_random_vs_year_cv.png"></div></div>
+    <div class="col" style="flex:1;justify-content:center">
+      <p>With shuffled 5-fold CV the forest scores <b>AUC 0.88</b>. But its test days have neighbours from the same week in training.</p>
+      <p style="margin-top:14px">Leave-one-year-out (each year holds a different job): it drops to <b>0.56</b>.</p>
+      <div class="callout" style="margin-top:16px">Only step <b>volume</b> transfers to a new job: logistic regression on steps alone, AUC 0.74.</div>
+    </div>
+  </div>
+  <div class="footer"><span>Features exclude date, month, year and country on purpose</span><span>7</span></div>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <div class="kicker">Machine learning · M2</div>
+  <h2>Which job was it? Rhythm gives it away</h2>
+  <div class="fig full"><img src="../figures/13_ml_which_job_confusion.png"></div>
+  <div class="row" style="flex:0;gap:24px;margin-top:10px">
+    <p style="flex:1;font-size:19px">Steps only: accuracy 0.66, <b>0 of 40</b> mentoring days found.<br>All features: accuracy <b>0.86</b>, macro F1 0.85 (dummy 0.51).</p>
+    <p style="flex:1;font-size:19px">Strongest clues: night walking → mentor; <b>flights climbed → restaurant</b> (two floors, stairs every shift); huge totals → market.</p>
+  </div>
+  <div class="footer"><span>Blocked 5-fold CV: each job cut into consecutive chunks of weeks</span><span>8</span></div>
+</section>
+
+<!-- 9 -->
+<section class="slide center">
+  <div class="kicker">Enrichment · weather (Open-Meteo)</div>
+  <h2>All three jobs were in summer. Is it just the weather?</h2>
+  <div class="row">
+    <div class="col" style="flex:2"><div class="fig side"><img src="../figures/17_job_effects_weather_adjusted.png"></div></div>
+    <div class="col" style="flex:1;justify-content:center">
+      <p>Regression on log steps with temperature, rain, daylight, weekday and phone (HAC errors):</p>
+      <p style="margin-top:12px">job effects <b>do not shrink</b>; they grow slightly.</p>
+      <p class="note">Weather alone explains very little: R² 0.101 → 0.106. Rain did not change restaurant shifts (p = 0.75).</p>
+    </div>
+  </div>
+  <div class="footer"><span>Weather matched to where I actually was: Avcılar, Tuzla campus, or Corolla NC</span><span>9</span></div>
+</section>
+
+<!-- 10 -->
+<section class="slide center">
+  <div class="kicker">Robustness · W2</div>
+  <h2>Against equally warm days without a job</h2>
+  <table style="margin-top:40px">
+    <tr><th>Job</th><th>vs warm days off</th><th>95% CI</th><th>p_adj</th><th></th></tr>
+    <tr><td>Market</td><td class="num"><b>+126%</b></td><td class="num">+9,760 to +14,572 steps</td><td class="num">&lt; 0.001</td><td class="yes">survives</td></tr>
+    <tr><td>Restaurant</td><td class="num"><b>+25%</b></td><td class="num">+928 to +4,089 steps</td><td class="num">0.007</td><td class="yes">survives, smaller</td></tr>
+    <tr><td>Mentor</td><td class="num"><b>+15%</b></td><td class="num">−299 to +3,276 steps</td><td class="num">0.30</td><td class="no">not significant</td></tr>
+  </table>
+  <div class="callout" style="margin-top:28px">I spent all of summer 2025 on campus. Part of the "mentoring effect" was really a <b>summer-on-campus effect</b>, so it is the least robust of the three results.</div>
+  <div class="footer"><span>Welch t + Mann–Whitney U, Bonferroni ×3, same-phone comparisons</span><span>10</span></div>
+</section>
+
+<!-- 11 -->
+<section class="slide">
+  <div class="kicker">Conclusions</div>
+  <h2>What my phone learned about my work</h2>
+  <ul class="big">
+    <li><b>Every job moved me more than school</b>, from +41% (mentor) to +115% (market).</li>
+    <li><b>Jobs differ more in timing than in totals.</b> Restaurant and mentoring have the same volume but opposite rhythms.</li>
+    <li><b>Work erases the weekend</b>; school does not.</li>
+    <li><b>Honest validation matters.</b> Random CV said AUC 0.88; on an unseen job it was 0.56.</li>
+    <li><b>Not just summer.</b> Weather controls leave the job effects intact, except a weaker mentoring effect.</li>
+  </ul>
+  <p class="note" style="margin-top:auto">Limitations: one person, three jobs, observational data (associations, not causes); days are autocorrelated (lag-1 ≈ 0.33), so p-values are approximate; steps without the phone in my pocket are missing.</p>
+  <div class="footer"><span>Full analysis, code and notebooks: github.com/furkantugrul-cmd/DSA-210</span><span>11</span></div>
+</section>
+
+</body>
+</html>
