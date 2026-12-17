@@ -10,6 +10,7 @@ I used Claude (Anthropic) to support the coding, analysis, and documentation of 
 - Helped find official academic and exam calendars.
 - Suggested the weather enrichment (all jobs were in summer, so weather was a possible alternative explanation), retrieved the Open-Meteo data and wrote the Stage 5 notebook.
 - Prepared initial drafts of the README and figures.
+- Drafted the slide deck in `presentation/` and the TL;DR summary at the top of the README from the results of Stages 2–5.
 
 ## My Contributions
 

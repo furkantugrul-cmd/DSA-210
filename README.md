@@ -2,6 +2,24 @@
 
 DSA 210 (Introduction to Data Science) term project – Sabancı University, Fall 2026
 
+> **📊 Presentation (11 slides, opens on GitHub):** [`presentation/DSA210_presentation.pdf`](presentation/DSA210_presentation.pdf)
+
+## TL;DR
+
+Four and a half years of my own iPhone step data (1,714 days), three very different summer jobs
+(supermarket 2022, summer-school mentor 2025, line cook in the USA 2026), compared with my school days.
+
+- **Every job made me walk more than school:** +115% (market), +53% (restaurant), +41% (mentor),
+  each compared with semester days recorded by the same phone.
+- **Jobs differ more in *when* than in *how much*.** Restaurant and mentoring days have the same
+  step totals (p = 0.09) but opposite rhythms: a dinner-rush dip and a closing-time peak vs a
+  midnight bed check.
+- **Work removes the weekend.** Weekends are quieter only during school.
+- **Random cross-validation was misleading.** A model that looked good (AUC 0.88) dropped to 0.56
+  on a job it had never seen; only step volume carries over to a new job.
+- **It is not just summer.** With weather controls the job effects stay the same size; only the
+  mentoring effect weakens against other warm days on campus.
+
 ## Motivation
 
 My iPhone has recorded every step I have taken since March 2022. During that time I finished
@@ -289,7 +307,7 @@ home in Avcılar; since Avcılar and Tuzla are both in Istanbul, this changes th
 little. Summer holidays are a different routine from both school and work, so W2 cannot remove every
 seasonal difference.
 
-## Planned analysis
+## Project stages
 
 1. ✅ **Exploratory data analysis** (done, see above): distributions, time series, hourly activity profiles per period,
    weekday vs weekend patterns.
@@ -300,6 +318,8 @@ seasonal difference.
    and a classifier that tells the three jobs apart.
 4. ✅ **Enrichment** (done, see above): daily weather from Open-Meteo, weather-matched baselines,
    regression with weather controls, and a weather-adjusted version of the work-day model.
+5. ✅ **Presentation** (done): an 11-slide summary,
+   [`presentation/DSA210_presentation.pdf`](presentation/DSA210_presentation.pdf).
 
 ## Repository structure
 
@@ -318,6 +338,9 @@ seasonal difference.
 │   ├── 03_machine_learning.ipynb # stage 4: machine learning
 │   └── 04_weather_enrichment.ipynb # stage 5: enrichment with weather data
 ├── figures/                 # plots used in this README
+├── presentation/
+│   ├── DSA210_presentation.pdf  # slide deck (renders on GitHub)
+│   └── slides.html              # source of the slides (uses the figures/ folder)
 └── src/
     ├── build_daily.py       # Apple Health export.xml -> daily table (time-zone corrected)
     ├── label_periods.py     # adds period labels (academic calendar, jobs, travel) and calendar features
